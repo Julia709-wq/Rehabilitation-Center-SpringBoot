@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Doctor info</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="container mt-5">
+  <h2>Данные доктора</h2>
+  <p><strong>ID:</strong> <span th:text="${doctor.id}"></span></p>
+  <p><strong>Имя:</strong> <span th:text="${doctor.name}"></span></p>
+  <p><strong>Фамилия:</strong> <span th:text="${doctor.surname}"></span></p>
+  <p><strong>Дата рождения:</strong> <span th:text="${doctor.birthDate}"></span></p>
+
+  <h3>Ближайшие записи</h3>
+  <div th:if="${upcomingAppointments == null}">
+    <p>Нет запланированных приёмов.</p>
+  </div>
+
+  <div th:if="${upcomingAppointments != null}">
+    <ul>
+      <li th:each="appt : ${upcomingAppointments}">
+        <strong th:text="${#temporals.format(appt.appointmentTime, 'dd.MM.yyyy HH:mm')}"></strong> —
+        Пациент: <span th:text="${appt.patient.surname + ' ' + appt.patient.name}"></span>
+        <span th:if="${appt.referral != null}" class="badge bg-info">По направлению</span>
+      </li>
+    </ul>
+  </div>
+
+  <a th:href="@{/doctors/doctors_list}" class="btn btn-primary">Назад</a>
+</div>
+</body>
+</html>

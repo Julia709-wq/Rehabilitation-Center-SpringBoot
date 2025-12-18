@@ -1,0 +1,36 @@
+.container {
+    max-width: 900px;
+    margin: 20px auto;
+    padding: 20px;
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+}
+.card {
+    padding: 16px;
+    border-radius: 6px;
+    background: #f8f9fa;
+}
+.card h3 {
+    margin-top: 0;
+    margin-bottom: 8px;
+}
+.card .value {
+    font-size: 24px;
+    font-weight: bold;
+}
+.btn {
+    padding: 8px 16px;
+    border-radius: 4px;
+    text-decoration: none;
+    margin-right: 8px;
+}
+.btn-primary {
+    background: #007bff;
+    color: white;
+}

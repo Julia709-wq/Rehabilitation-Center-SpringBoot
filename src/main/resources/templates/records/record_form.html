@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Медицинская карта</title>
+    <link rel="stylesheet" th:href="@{/css/appoints.css}">
+
+</head>
+<body>
+    <div class="container">
+        <h1 th:text="${record.id != null} ? 'Редактировать медицинскую карту' : 'Создать медицинскую карту'"></h1>
+
+        <div th:if="${error}" class="error" th:text="${error}"></div>
+
+        <div class="patient-info" th:if="${patient}">
+            <p><strong>Пациент:</strong> 
+                <span th:text="${patient.surname} + ' ' + ${patient.name} + ' ' + ${patient.lastName}"></span>
+            </p>
+            <p><strong>Дата рождения:</strong> <span th:text="${patient.birthDate}"></span></p>
+        </div>
+
+        <form th:action="${record.id > 0} ?
+                        @{'/records/edit_record/' + ${record.id}} :
+                        @{'/records/create_record'}"
+              method="post">
+
+            <input type="hidden" th:if="${record.id != null}" name="id" th:value="${record.id}"/>
+
+            <div class="form-group" th:if="${patient == null}">
+                <label for="patientId">Пациент *</label>
+                <select id="patientId" name="patientId" required>
+                    <option value="">Выберите пациента</option>
+                    <option th:each="p : ${patients}" 
+                            th:value="${p.id}"
+                            th:text="${p.surname} + ' ' + ${p.name} + ' ' + ${p.lastName}"
+                            th:selected="${record.patient != null and record.patient.id == p.id}">
+                    </option>
+                </select>
+            </div>
+            <input type="hidden" th:if="${patient != null}" name="patientId" th:value="${patient.id}"/>
+
+            <div class="form-group">
+                <label for="diagnosis">Основной диагноз</label>
+                <textarea id="diagnosis" name="diagnosis" th:text="${record.diagnosis}" placeholder="Введите диагноз"></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="history">История болезни</label>
+                <textarea id="history" name="history" th:text="${record.history}" placeholder="Введите историю болезни"></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="recs">Рекомендации</label>
+                <textarea id="recs" name="recs" th:text="${record.recs}" placeholder="Введите рекомендации"></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary">
+                <span th:text="${record.id != null} ? 'Сохранить изменения' : 'Создать карту'"></span>
+            </button>
+            <a th:if="${patient != null}" th:href="@{/patients/patient_detail?id={id}(id=${patient.id})}" class="btn btn-secondary">Отмена</a>
+            <a th:if="${patient == null}" th:href="@{/records/records_list}" class="btn btn-secondary">Отмена</a>
+        </form>
+    </div>
+</body>
+</html>
+

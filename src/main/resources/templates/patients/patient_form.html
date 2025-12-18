@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Patient Form</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="container mt-5">
+    <h1 class="mb-4" th:text="${patient.id != null} ? 'Редактировать пациента' : 'Добавить нового пациента'"></h1>
+
+    <form th:action="@{/patients/create_patient}" th:object="${patient}" method="post">
+        <input type="hidden" th:field="*{id}"/>
+
+        <div class="mb-3">
+            <label for="surname" class="form-label">Фамилия</label>
+            <input type="text" th:field="*{surname}" class="form-control" id="surname" placeholder="Введите фамилию" required>
+        </div>
+
+        <div class="mb-3">
+            <label for="name" class="form-label">Имя</label>
+            <input type="text" th:field="*{name}" class="form-control" id="name" placeholder="Введите имя" required>
+        </div>
+
+        <div class="mb-3">
+            <label for="lastName" class="form-label">Отчество</label>
+            <input type="text" th:field="*{lastName}" class="form-control" id="lastName" placeholder="Введите отчество">
+        </div>
+
+        <div class="mb-3">
+            <label for="birthDate" class="form-label">Дата рождения</label>
+            <input type="date" th:field="*{birthDate}" class="form-control" id="birthDate" required>
+        </div>
+
+        <div class="mb-3">
+            <label for="email" class="form-label">Email</label>
+            <input type="text" th:field="*{email}" class="form-control" id="email" placeholder="Введите email" required>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Сохранить</button>
+        <a th:href="@{/patients/patients_list}" class="btn btn-secondary">Отмена</a>
+
+        <a th:if="${patient.id != null}"
+           th:href="@{/patients/delete_patient/{id}(id=${patient.id})}"
+           class="btn btn-danger ms-2"
+           onclick="return confirm('Вы уверены, что хотите удалить этого пациента?');">
+            Удалить пациента
+        </a>
+    </form>
+</div>
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Статистика</title>
+    <link rel="stylesheet" th:href="@{/css/statistics.css}">
+</head>
+<body>
+<div class="container">
+    <h2>Статистика системы</h2>
+
+    <div class="stats-grid">
+        <div class="card">
+            <h3>Всего пациентов</h3>
+            <div class="value" th:text="${patientsCount}">0</div>
+        </div>
+        <div class="card">
+            <h3>Всего врачей</h3>
+            <div class="value" th:text="${doctorsCount}">0</div>
+        </div>
+        <div class="card">
+            <h3>Всего записей на прием</h3>
+            <div class="value" th:text="${totalAppointments}">0</div>
+        </div>
+        <div class="card">
+            <h3>Предстоящие записи</h3>
+            <div class="value" th:text="${upcomingAppointments}">0</div>
+        </div>
+        <div class="card">
+            <h3>Записей на сегодня</h3>
+            <div class="value" th:text="${todayAppointments}">0</div>
+        </div>
+        <div class="card">
+            <h3>Активные записи</h3>
+            <div class="value" th:text="${activeAppointments}">0</div>
+        </div>
+        <div class="card">
+            <h3>Среднее кол-во записей на врача</h3>
+            <div class="value" th:text="${#numbers.formatDecimal(avgAppointmentsPerDoctor, 1, 2)}">0.00</div>
+        </div>
+    </div>
+
+    <div style="margin-top: 20px;">
+        <a th:href="@{/patients/patients_list}" class="btn btn-primary">Пациенты</a>
+        <a th:href="@{/doctors/doctors_list}" class="btn btn-primary">Врачи</a>
+        <a th:href="@{/appointments/appointments_list}" class="btn btn-primary">Записи</a>
+        <a th:href="@{/appointments/}" class="btn btn-primary">Назад</a>
+    </div>
+</div>
+<div th:insert="~{fragments/about_author :: aboutAuthor}"></div>
+</body>
+</html>
+
+

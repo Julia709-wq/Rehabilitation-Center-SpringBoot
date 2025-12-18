@@ -1,0 +1,363 @@
+/* Стили для таблицы расписания врачей */
+.table-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 25px;
+    background-color: white;
+    border-radius: 12px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Заголовок таблицы */
+.schedule-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    padding-bottom: 15px;
+    border-bottom: 2px solid #bee3f8;
+}
+
+.schedule-header h2 {
+    color: #2c5282;
+    margin: 0;
+    font-weight: 600;
+}
+
+/* Навигация по неделям (если нужно) */
+.week-navigation {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+    padding: 15px;
+    background-color: #f8f9fa;
+    border-radius: 8px;
+}
+
+.current-week {
+    font-weight: 600;
+    color: #2c5282;
+}
+
+.week-dates {
+    color: #4a5568;
+    font-size: 14px;
+}
+
+.nav-buttons {
+    display: flex;
+    gap: 10px;
+    margin-left: auto;
+}
+
+.btn-week {
+    padding: 8px 16px;
+    background-color: #4299e1;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: all 0.3s ease;
+}
+
+.btn-week:hover {
+    background-color: #3182ce;
+}
+
+/* Таблица расписания */
+.schedule-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 30px;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+/* Заголовки таблицы */
+.schedule-table thead {
+    background-color: #e3f2fd;
+}
+
+.schedule-table thead th {
+    padding: 16px 12px;
+    text-align: left;
+    font-weight: 600;
+    color: #2c5282;
+    border-bottom: 2px solid #bee3f8;
+    font-size: 15px;
+}
+
+/* Ячейки с данными из моделей */
+.schedule-table tbody tr {
+    border-bottom: 1px solid #f0f0f0;
+    transition: all 0.2s ease;
+}
+
+.schedule-table tbody tr:hover {
+    background-color: #fefaf0;
+}
+
+.schedule-table tbody td {
+    padding: 14px 12px;
+    color: #555;
+    font-size: 15px;
+    vertical-align: middle;
+}
+
+/* Специальные стили для разных столбцов */
+.doctor-info-cell {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 200px;
+}
+
+.doctor-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: #e3f2fd;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #4299e1;
+    font-weight: 600;
+    font-size: 16px;
+}
+
+.doctor-details {
+    flex: 1;
+}
+
+.doctor-name {
+    font-weight: 600;
+    color: #2c5282;
+    margin-bottom: 4px;
+}
+
+.doctor-specialty {
+    color: #718096;
+    font-size: 13px;
+    font-style: italic;
+}
+
+/* Дни недели с цветовой кодировкой */
+.day-cell {
+    font-weight: 500;
+}
+
+.day-weekday {
+    display: inline-block;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 14px;
+    margin-right: 5px;
+}
+
+/* Рабочие дни */
+.day-cell.working {
+    color: #276749;
+}
+
+.day-weekday.working {
+    background-color: #c6f6d5;
+}
+
+/* Выходные дни */
+.day-cell.weekend {
+    color: #c05621;
+}
+
+.day-weekday.weekend {
+    background-color: #fefaf0;
+}
+
+/* Время работы */
+.time-slot {
+    display: inline-block;
+    padding: 6px 12px;
+    background-color: #f0fff4;
+    border-radius: 6px;
+    border-left: 3px solid #48bb78;
+    font-size: 14px;
+    color: #2d3748;
+}
+
+.time-slot span {
+    font-weight: 600;
+    color: #2c5282;
+}
+
+/* Кнопки действий */
+.actions-cell {
+    min-width: 150px;
+}
+
+.actions-group {
+    display: flex;
+    gap: 8px;
+}
+
+.btn-action {
+    padding: 6px 12px;
+    border-radius: 4px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 500;
+    transition: all 0.2s ease;
+    border: none;
+    cursor: pointer;
+}
+
+.btn-edit {
+    background-color: #f6ad55;
+    color: white;
+}
+
+.btn-edit:hover {
+    background-color: #ed8936;
+}
+
+.btn-delete {
+    background-color: #fc8181;
+    color: white;
+}
+
+.btn-delete:hover {
+    background-color: #f56565;
+}
+
+/* Пустое расписание */
+.no-schedule {
+    text-align: center;
+    padding: 20px;
+    color: #a0aec0;
+    font-style: italic;
+}
+
+/* Фильтры и поиск */
+.schedule-filters {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 20px;
+    padding: 15px;
+    background-color: #f8f9fa;
+    border-radius: 8px;
+    flex-wrap: wrap;
+}
+
+.filter-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 200px;
+}
+
+.filter-label {
+    font-size: 14px;
+    font-weight: 500;
+    color: #4a5568;
+}
+
+.filter-select {
+    padding: 8px 12px;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    background-color: white;
+    font-size: 14px;
+    color: #4a5568;
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+    .table-container {
+        padding: 15px;
+    }
+
+    .schedule-header {
+        flex-direction: column;
+        gap: 15px;
+        text-align: center;
+    }
+
+    .schedule-table {
+        display: block;
+        overflow-x: auto;
+    }
+
+    .doctor-info-cell {
+        min-width: 180px;
+    }
+
+    .schedule-filters {
+        flex-direction: column;
+    }
+
+    .filter-group {
+        min-width: 100%;
+    }
+}
+
+/* Чередование строк */
+.schedule-table tbody tr:nth-child(even) {
+    background-color: #fafafa;
+}
+
+.schedule-table tbody tr:nth-child(even):hover {
+    background-color: #fefaf0;
+}
+
+ .btn {
+     display: inline-block;
+     padding: 12px 24px;
+     border-radius: 8px;
+     text-decoration: none;
+     font-weight: 500;
+     font-size: 15px;
+     transition: all 0.3s ease;
+     border: none;
+     cursor: pointer;
+ }
+
+.btn-primary {
+    background-color: #4299e1;
+    color: white;
+}
+
+.btn-primary:hover {
+    background-color: #3182ce;
+    transform: translateY(-2px);
+}
+
+.btn-secondary {
+    background-color: #e2e8f0;
+    color: #4a5568;
+}
+
+.btn-secondary:hover {
+    background-color: #cbd5e0;
+}
+
+.table-actions {
+    display: flex;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.schedule-stats {
+    display: flex;
+    gap: 20px;
+}
+
+.stat-item {
+    background-color: #f0fff4;
+    padding: 8px 16px;
+    border-radius: 6px;
+    color: #276749;
+    font-size: 14px;
+    border-left: 3px solid #48bb78;
+}

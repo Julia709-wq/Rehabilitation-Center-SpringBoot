@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Главная страница</title>
+    <link rel="stylesheet" th:href="@{/css/home.css}">
+</head>
+<body>
+<div class="mt-4">
+    <a th:href="@{/patients/patients_list}" class="btn btn-primary me-2 mb-2">Список пациентов</a>
+    <a th:href="@{/doctors/doctors_list}" class="btn btn-primary me-2 mb-2">Список врачей</a>
+    <a th:href="@{/schedules/schedules_list}" class="btn btn-primary me-2 mb-2">Расписание</a>
+    <a th:href="@{/appointments/appointments_list}" class="btn btn-primary me-2 mb-2">Записи на прием</a>
+
+    <div sec:authorize="hasRole('DOCTOR')" style="margin-top: 20px; padding-top: 20px; border-top: 1px solid #ddd;">
+        <h3>Работа врача</h3>
+        <a th:href="@{/schedules/my_schedule}" class="btn btn-primary me-2 mb-2">Мое расписание</a>
+        <a th:href="@{/referrals/referrals_list}" class="btn btn-primary me-2 mb-2">Направления</a>
+        <a th:href="@{/records/records_list}" class="btn btn-primary me-2 mb-2">Медицинские карты</a>
+    </div>
+
+    <div sec:authorize="hasRole('MANAGER')" style="margin-top: 20px; padding-top: 20px; border-top: 1px solid #ddd;">
+        <h3>Отчеты</h3>
+        <a th:href="@{/stats}" class="btn btn-primary me-2 mb-2">Статистика</a>
+    </div>
+
+    <div style="margin-top: 20px;">
+        <a th:href="@{/logout}" class="btn-primary me-2 mb-2">Выход</a>
+    </div>
+    <div th:insert="~{fragments/about_author :: aboutAuthor}"></div>
+</div>
+</body>
+</html>

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Patients list</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="table-container mt-4">
+    <div style="margin-bottom: 10px;">
+        <form th:action="@{/patients/patients_list}" method="get" style="display: flex; gap: 10px; align-items: center;">
+            <input type="text" name="q" class="form-control" placeholder="Поиск по имени, фамилии или email" th:value="${q}">
+            <select name="sort" class="form-control" style="max-width: 200px;">
+                <option value="surname" th:selected="${sort} == 'surname'">Фамилия</option>
+                <option value="name" th:selected="${sort} == 'name'">Имя</option>
+                <option value="birthDate" th:selected="${sort} == 'birthDate'">Дата рождения</option>
+            </select>
+            <select name="dir" class="form-control" style="max-width: 150px;">
+                <option value="asc" th:selected="${dir} == null or ${dir} == 'asc'">По возрастанию</option>
+                <option value="desc" th:selected="${dir} == 'desc'">По убыванию</option>
+            </select>
+            <button type="submit" class="btn btn-primary">Применить</button>
+        </form>
+    </div>
+
+    <table class="table table-striped">
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>Фамилия</th>
+            <th>Имя</th>
+            <th>Отчество</th>
+            <th>Дата рождения</th>
+            <th>Email</th>
+            <th>Действия</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="patient : ${patients}">
+            <td>
+                <a th:href="@{/patients/patient_detail(id=${patient.id})}" class="btn btn-primary" th:text="${patient.id}"></a>
+            </td>
+            <td th:text="${patient.surname}"></td>
+            <td th:text="${patient.name}"></td>
+            <td th:text="${patient.lastName}"></td>
+            <td th:text="${patient.birthDate}"></td>
+            <td th:text="${patient.email}"></td>
+            <td>
+                <a th:href="@{/patients/edit_patient/{id}(id=${patient.id})}" class="btn btn-sm btn-warning">Редактировать</a>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+    <a th:href="@{/patients/}" class="btn btn-primary">Вернуться на главную</a>
+    <a th:href="@{/patients/create_patient}" class="btn btn-primary">Добавить пациента</a>
+</div>
+<div th:insert="~{fragments/about_author :: aboutAuthor}"></div>
+</body>
+</html>

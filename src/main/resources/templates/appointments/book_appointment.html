@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Запись на прием</title>
+    <link rel="stylesheet" th:href="@{/css/appoints.css}">
+</head>
+<body>
+    <div class="appointment-form">
+        <h2>Запись пациента на прием</h2>
+
+        <div th:if="${error}" class="error" th:text="${error}"></div>
+        <div th:if="${success}" class="success" th:text="${success}"></div>
+
+        <div class="doctor-info" th:if="${schedule}">
+            <h3>Врач: <span th:text="${schedule.doctor.surname} + ' ' + ${schedule.doctor.name} + ' ' + ${schedule.doctor.lastName}"></span></h3>
+            <p><strong>Специализация:</strong> <span th:text="${schedule.doctor.specialization}"></span></p>
+            <p><strong>День недели:</strong> <span th:text="${schedule.day}"></span></p>
+            <p><strong>Рабочее время:</strong> 
+                <span th:text="${#temporals.format(schedule.startTime, 'HH:mm')}"></span> - 
+                <span th:text="${#temporals.format(schedule.endTime, 'HH:mm')}"></span>
+            </p>
+        </div>
+
+        <form th:action="@{/appointments/book/{id}(id=${schedule.id})}" method="post">
+            <div class="form-group">
+                <label for="patientId">Пациент *</label>
+                <select id="patientId" name="patientId" required>
+                    <option value="">Выберите пациента</option>
+                    <option th:each="patient : ${patients}" 
+                            th:value="${patient.id}"
+                            th:text="${patient.surname} + ' ' + ${patient.name} + ' ' + ${patient.lastName}">
+                    </option>
+                </select>
+            </div>
+
+            <div class="form-group" th:if="${referrals != null and !referrals.empty}">
+                <label for="referralId">Направление (необязательно)</label>
+                <select id="referralId" name="referralId">
+                    <option value="">Без направления</option>
+                    <option th:each="referral : ${referrals}" 
+                            th:value="${referral.id}"
+                            th:text="'Направление #' + ${referral.id} + ' от ' + ${referral.fromDoctor.surname} + ' к ' + ${referral.toDoctor.surname} + ' (' + ${referral.patient.surname} + ' ' + ${referral.patient.name} + ')'">
+                    </option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="appointmentTime">Время приема *</label>
+                <input type="datetime-local" id="appointmentTime" name="appointmentTime" 
+                       th:min="${schedule.startTime != null ? #temporals.format(schedule.startTime, 'yyyy-MM-dd''T''HH:mm') : ''}"
+                       th:max="${schedule.endTime != null ? #temporals.format(schedule.endTime, 'yyyy-MM-dd''T''HH:mm') : ''}"
+                       required>
+                <small>Выберите время в пределах рабочего времени врача</small>
+            </div>
+
+            <div class="form-group">
+                <label for="comments">Комментарий</label>
+                <textarea id="comments" name="comments" placeholder="Дополнительная информация о приеме"></textarea>
+            </div>
+
+            <div class="form-group">
+                <button type="submit" class="btn btn-primary">Создать запись</button>
+                <a th:href="@{/schedules/schedules_list}" class="btn btn-secondary">Отмена</a>
+            </div>
+        </form>
+
+        <div class="existing-appointments" th:if="${existingAppointments != null and !existingAppointments.empty}">
+            <h3>Существующие записи на это расписание:</h3>
+            <div th:each="appointment : ${existingAppointments}" class="appointment-item">
+                <strong>Пациент:</strong> 
+                <span th:text="${appointment.patient.surname} + ' ' + ${appointment.patient.name} + ' ' + ${appointment.patient.lastName}"></span><br>
+                <strong>Время:</strong> 
+                <span th:text="${#temporals.format(appointment.appointmentTime, 'dd.MM.yyyy HH:mm')}"></span><br>
+                <strong>Статус:</strong> 
+                <span th:text="${appointment.status}"></span>
+                <span th:if="${appointment.referral != null}">
+                    <br><strong>По направлению:</strong> Да
+                </span>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
+

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Мое расписание</title>
+    <link rel="stylesheet" th:href="@{/css/appoints.css}">
+</head>
+<body>
+    <div class="container">
+        <h1 th:text="${schedule.id != null} ? 'Редактировать мое расписание' : 'Добавить новое расписание'"></h1>
+
+        <div class="doctor-info" th:if="${doctor}">
+            <p><strong>Врач:</strong> <span th:text="${doctor.surname} + ' ' + ${doctor.name} + ' ' + ${doctor.lastName}"></span></p>
+            <p><strong>Специализация:</strong> <span th:text="${doctor.specialization}"></span></p>
+        </div>
+
+        <form th:action="${schedule.id > 0} ?
+                        @{'/schedules/my_schedule/edit/' + ${schedule.id}} :
+                        @{'/schedules/my_schedule/create'}"
+              th:object="${schedule}" method="post">
+
+            <input type="hidden" th:field="*{id}"/>
+
+            <div class="form-group">
+                <label for="day">День недели *</label>
+                <select th:field="*{day}" id="day" required>
+                    <option value="">Выберите день</option>
+                    <option value="Понедельник">Понедельник</option>
+                    <option value="Вторник">Вторник</option>
+                    <option value="Среда">Среда</option>
+                    <option value="Четверг">Четверг</option>
+                    <option value="Пятница">Пятница</option>
+                    <option value="Суббота">Суббота</option>
+                    <option value="Воскресенье">Воскресенье</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="startTime">Время начала *</label>
+                <input type="time" th:field="*{startTime}" id="startTime" required>
+            </div>
+
+            <div class="form-group">
+                <label for="endTime">Время окончания *</label>
+                <input type="time" th:field="*{endTime}" id="endTime" required>
+            </div>
+
+            <button type="submit" class="btn btn-primary">
+                <span th:text="${schedule.id != null} ? 'Сохранить изменения' : 'Создать расписание'"></span>
+            </button>
+            <a th:href="@{/schedules/my_schedule}" class="btn btn-secondary">Отмена</a>
+
+            <a th:if="${schedule.id != null}"
+               th:href="@{/schedules/my_schedule/delete/{id}(id=${schedule.id})}"
+               class="btn btn-danger"
+               onclick="return confirm('Вы уверены, что хотите удалить это расписание?');">
+                Удалить расписание
+            </a>
+        </form>
+    </div>
+</body>
+</html>
+

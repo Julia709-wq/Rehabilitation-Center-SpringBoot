@@ -1,0 +1,453 @@
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f8f9fa;
+    color: #333;
+    padding: 20px;
+}
+
+.table-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    background-color: white;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    padding: 25px;
+    overflow: hidden;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 30px;
+}
+
+thead {
+    background-color: #e3f2fd; /* Светло-голубой фон для заголовка */
+}
+
+thead th {
+    padding: 16px 12px;
+    text-align: left;
+    font-weight: 600;
+    color: #2c5282; /* Темно-синий цвет текста */
+    border-bottom: 2px solid #bee3f8;
+    font-size: 15px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+tbody tr {
+    border-bottom: 1px solid #f0f0f0;
+    transition: all 0.2s ease;
+}
+
+tbody tr:hover {
+    background-color: #fefaf0;
+}
+
+tbody td {
+    padding: 14px 12px;
+    color: #555;
+    font-size: 15px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 10px 20px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 14px;
+    transition: all 0.3s ease;
+    border: none;
+    cursor: pointer;
+    text-align: center;
+}
+
+.btn-primary {
+    background-color: #4299e1;
+    color: white;
+}
+
+.btn-primary:hover {
+    background-color: #3182ce;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(66, 153, 225, 0.2);
+}
+
+.btn-sm {
+    padding: 6px 12px;
+    font-size: 13px;
+}
+
+.btn-warning {
+    background-color: #f6ad55;
+    color: white;
+}
+
+.btn-warning:hover {
+    background-color: #ed8936;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(246, 173, 85, 0.2);
+}
+
+td a.btn-primary {
+    padding: 6px 12px;
+    min-width: 40px;
+    display: inline-block;
+    text-align: center;
+}
+
+.table-container > .btn {
+    margin-right: 12px;
+    margin-top: 10px;
+}
+
+@media (max-width: 768px) {
+    .table-container {
+        padding: 15px;
+        overflow-x: auto;
+    }
+
+    table {
+        display: block;
+        overflow-x: auto;
+    }
+
+    thead th, tbody td {
+        padding: 10px 8px;
+        font-size: 14px;
+    }
+
+    .btn {
+        padding: 8px 16px;
+        margin-bottom: 8px;
+    }
+}
+
+
+.table-striped tbody tr:nth-child(even) {
+    background-color: #fafafa;
+}
+
+.table-striped tbody tr:nth-child(even):hover {
+    background-color: #fefaf0;
+}
+
+
+.container {
+    max-width: 800px;
+    margin: 40px auto;
+    padding: 30px;
+    background-color: white;
+    border-radius: 12px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+
+h2 {
+    color: #2c5282;
+    font-weight: 600;
+    margin-bottom: 25px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid #bee3f8;
+}
+
+h3 {
+    color: #4a5568;
+    font-weight: 500;
+    margin-top: 30px;
+    margin-bottom: 20px;
+    padding-left: 10px;
+    border-left: 4px solid #f6ad55;
+}
+
+
+p {
+    margin-bottom: 16px;
+    line-height: 1.6;
+    color: #555;
+    font-size: 16px;
+}
+
+strong {
+    color: #2d3748;
+    font-weight: 600;
+    min-width: 160px;
+    display: inline-block;
+}
+
+.container > div {
+    background-color: #f8f9fa;
+    border-radius: 8px;
+    padding: 20px;
+    margin-top: 15px;
+    margin-bottom: 25px;
+    border-left: 4px solid #4299e1;
+}
+
+.container > div p {
+    margin-bottom: 14px;
+    padding-left: 10px;
+}
+
+
+.container > div p:only-child {
+    color: #718096;
+    font-style: italic;
+    text-align: center;
+    padding: 20px;
+}
+
+.btn-primary {
+    display: inline-block;
+    padding: 12px 24px;
+    background-color: #4299e1; /* Голубой */
+    color: white;
+    text-decoration: none;
+    border-radius: 6px;
+    font-weight: 500;
+    font-size: 15px;
+    transition: all 0.3s ease;
+    border: none;
+    cursor: pointer;
+    margin-top: 20px;
+}
+
+.btn-primary:hover {
+    background-color: #3182ce;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(66, 153, 225, 0.25);
+}
+
+
+p:hover {
+    background-color: #fefaf0;
+    border-radius: 4px;
+    padding: 8px 10px;
+    transition: background-color 0.2s ease;
+}
+
+h3::before {
+    content: "";
+    display: block;
+    height: 1px;
+    background-color: #e2e8f0;
+    margin-bottom: 20px;
+}
+
+.container {
+    max-width: 600px;
+    margin: 40px auto;
+    padding: 35px;
+    background-color: white;
+    border-radius: 12px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+h1 {
+    color: #2c5282;
+    font-weight: 600;
+    margin-bottom: 30px;
+    padding-bottom: 15px;
+    border-bottom: 2px solid #bee3f8;
+    text-align: center;
+}
+
+form {
+    padding: 10px 0;
+}
+
+.mb-3 {
+    margin-bottom: 25px;
+}
+
+.form-label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #4a5568;
+    font-size: 15px;
+}
+
+.form-control {
+    width: 100%;
+    padding: 12px 16px;
+    font-size: 15px;
+    line-height: 1.5;
+    color: #555;
+    background-color: #fff;
+    border: 2px solid #e2e8f0;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    box-sizing: border-box;
+}
+
+.form-control:focus {
+    outline: none;
+    border-color: #4299e1;
+    box-shadow: 0 0 0 3px rgba(66, 153, 225, 0.1);
+    background-color: #f7fafc;
+}
+
+.form-control:hover {
+    border-color: #cbd5e0;
+}
+
+.form-control::placeholder {
+    color: #a0aec0;
+    opacity: 0.8;
+}
+
+input[type="date"].form-control {
+    color: #4a5568;
+    font-family: inherit;
+}
+
+form > .btn {
+    margin-right: 12px;
+    margin-top: 10px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 12px 24px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 15px;
+    transition: all 0.3s ease;
+    border: none;
+    cursor: pointer;
+    text-align: center;
+    min-width: 140px;
+}
+
+.btn-primary {
+    background-color: #4299e1;
+    color: white;
+}
+
+.btn-primary:hover {
+    background-color: #3182ce;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(66, 153, 225, 0.25);
+}
+
+.btn-secondary {
+    background-color: #e2e8f0;
+    color: #4a5568;
+}
+
+.btn-secondary:hover {
+    background-color: #cbd5e0;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.btn-danger {
+    background-color: #fc8181;
+    color: white;
+}
+
+.btn-danger:hover {
+    background-color: #f56565;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(252, 129, 129, 0.25);
+}
+
+.ms-2 {
+    margin-left: 12px;
+}
+
+.form-control:required:invalid {
+    border-color: #fed7d7;
+}
+
+.form-control:required:valid {
+    border-color: #c6f6d5;
+}
+
+.form-control.error {
+    border-color: #fc8181;
+    background-color: #fff5f5;
+}
+
+.error-message {
+    color: #e53e3e;
+    font-size: 14px;
+    margin-top: 5px;
+    display: none;
+}
+
+.form-control.error + .error-message {
+    display: block;
+}
+
+.form-control.error:focus {
+    border-color: #e53e3e;
+    box-shadow: 0 0 0 3px rgba(229, 62, 62, 0.1);
+}
+
+input[type="hidden"] {
+    display: none;
+}
+
+span {
+    color: #4a5568;
+    font-weight: 400;
+    padding-left: 5px;
+}
+
+.form-control:disabled {
+    background-color: #f7fafc;
+    color: #a0aec0;
+    cursor: not-allowed;
+}
+
+.tooltip {
+    position: relative;
+    display: inline-block;
+    margin-left: 5px;
+    color: #4299e1;
+    cursor: help;
+}
+
+.tooltip:hover::after {
+    content: attr(title);
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: #2d3748;
+    color: white;
+    padding: 8px 12px;
+    border-radius: 4px;
+    font-size: 13px;
+    white-space: nowrap;
+    z-index: 1000;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.container {
+    animation: fadeIn 0.4s ease-out;
+}
+
+.form-control.saved {
+    border-color: #48bb78;
+    background-color: #f0fff4;
+    transition: all 0.5s ease;
+}
+

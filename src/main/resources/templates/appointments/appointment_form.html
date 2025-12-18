@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Редактирование записи на прием</title>
+    <link rel="stylesheet" th:href="@{/css/appoints.css}">
+</head>
+<body>
+<div class="appointment-form">
+    <h2>Редактирование записи на прием</h2>
+
+    <div class="doctor-info" th:if="${appointment}">
+        <p>
+            <strong>Пациент:</strong>
+            <span th:text="${appointment.patient.surname} + ' ' + ${appointment.patient.name} + ' ' + ${appointment.patient.lastName}"></span>
+        </p>
+        <p>
+            <strong>Врач:</strong>
+            <span th:text="${appointment.doctor.surname} + ' ' + ${appointment.doctor.name}"></span>
+        </p>
+        <p>
+            <strong>Время приема:</strong>
+            <span th:text="${#temporals.format(appointment.appointmentTime, 'dd.MM.yyyy HH:mm')}"></span>
+        </p>
+    </div>
+
+    <form th:action="@{/appointments/edit/{id}(id=${appointment.id})}"
+          th:object="${appointment}"
+          method="post">
+
+        <input type="hidden" th:field="*{id}"/>
+
+        <div class="form-group">
+            <label for="status">Статус</label>
+            <select id="status" th:field="*{status}">
+                <option th:value="${T(com.example.demo.model.Appointment.AppointmentStatus).ACTIVE}"
+                        th:text="'ACTIVE'"></option>
+                <option th:value="${T(com.example.demo.model.Appointment.AppointmentStatus).USED}"
+                        th:text="'USED'"></option>
+                <option th:value="${T(com.example.demo.model.Appointment.AppointmentStatus).CANCELLED}"
+                        th:text="'CANCELLED'"></option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="comment">Комментарий</label>
+            <textarea id="comment" th:field="*{comment}" placeholder="Дополнительная информация о приеме"></textarea>
+        </div>
+
+        <div class="form-group">
+            <button type="submit" class="btn btn-primary">Сохранить</button>
+            <a th:href="@{/appointments/appointments_list}" class="btn btn-secondary">Отмена</a>
+        </div>
+    </form>
+</div>
+</body>
+</html>
+
+

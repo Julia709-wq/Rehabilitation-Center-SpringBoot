@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Timetable</title>
+    <link rel="stylesheet" th:href="@{/css/calendar.css}">
+</head>
+<body>
+<div class="table-container mt-4">
+    <div class="schedule-header">
+        <h2>Расписание врачей</h2>
+    </div>
+
+    <table class="schedule-table">
+        <thead>
+        <tr>
+            <th>Врач</th>
+            <th>День недели</th>
+            <th>Начало работы</th>
+            <th>Окончание работы</th>
+            <th>Действия</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="schedule : ${schedules}">
+            <td class="doctor-info-cell">
+                <div class="doctor-avatar"
+                     th:text="${schedule.doctor.name.substring(0,1)} + ${schedule.doctor.surname.substring(0,1)}">
+                </div>
+                <div class="doctor-details">
+                    <div class="doctor-name"
+                         th:text="${schedule.doctor.name} + ' ' + ${schedule.doctor.surname}">
+                    </div>
+                    <div class="doctor-specialty"
+                         th:text="${schedule.doctor.specialization}">
+                    </div>
+                </div>
+            </td>
+
+            <td class="day-cell"
+                th:classappend="${schedule.day == 'Суббота' or schedule.day == 'Воскресенье'} ? 'weekend' : 'working'">
+                    <span class="day-weekday"
+                          th:classappend="${schedule.day == 'Суббота' or schedule.day == 'Воскресенье'} ? 'weekend' : 'working'"
+                          th:text="${schedule.day}">
+                    </span>
+            </td>
+
+            <td>
+                <div class="time-slot">
+                    <span th:text="${schedule.startTime}"></span>
+                </div>
+            </td>
+
+            <td>
+                <div class="time-slot">
+                    <span th:text="${schedule.endTime}"></span>
+                </div>
+            </td>
+
+            <td class="actions-cell">
+                <div class="actions-group">
+                    <a th:href="@{/appointments/book/{id}(id=${schedule.id})}"
+                       class="btn-action btn-primary">
+                        Записать пациента
+                    </a>
+                    <a th:href="@{/schedules/edit/{id}(id=${schedule.id})}"
+                       class="btn-action btn-edit">
+                        Редактировать
+                    </a>
+                    <a th:href="@{/schedules/delete/{id}(id=${schedule.id})}"
+                       class="btn-action btn-delete"
+                       onclick="return confirm('Удалить это расписание?')">
+                        Удалить
+                    </a>
+                </div>
+            </td>
+        </tr>
+    </table>
+
+    <div class="table-actions">
+        <a th:href="@{/schedules/}" class="btn btn-secondary">На главную</a>
+        <a th:href="@{/schedules/my_schedule}" class="btn btn-primary">Мое расписание</a>
+        <a th:href="@{/schedules/schedule_form}" class="btn btn-primary">Добавить расписание</a>
+    </div>
+</div>
+<div th:insert="~{fragments/about_author :: aboutAuthor}"></div>
+</body>
+</html>

@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Об авторе</title>
+</head>
+<body>
+<div th:fragment="aboutAuthor">
+    <div style="
+        position: fixed;
+        right: 20px;
+        bottom: 20px;
+        font-size: 12px;
+        z-index: 999;
+    ">
+        <a th:href="@{/about}" style="color: #555; text-decoration: none;">
+            Об авторе
+        </a>
+    </div>
+</div>
+</body>
+</html>

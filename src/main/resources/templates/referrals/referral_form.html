@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Направление</title>
+    <link rel="stylesheet" th:href="@{/css/appoints.css}">
+</head>
+<body>
+    <div class="container">
+        <h1 th:text="${referral.id != null} ? 'Редактировать направление' : 'Создать направление'"></h1>
+
+        <div th:if="${error}" class="error" th:text="${error}"></div>
+
+        <div class="doctor-info" th:if="${currentDoctor}">
+            <p><strong>Выдающий врач:</strong> 
+                <span th:text="${currentDoctor.surname} + ' ' + ${currentDoctor.name} + ' ' + ${currentDoctor.lastName}"></span>
+            </p>
+        </div>
+
+        <form th:action="${referral.id > 0} ?
+                        @{'/referrals/edit/' + ${referral.id}} :
+                        @{'/referrals/create_referral'}"
+              method="post">
+
+            <div class="form-group">
+                <label for="patientId">Пациент *</label>
+                <select id="patientId" name="patientId" required>
+                    <option value="">Выберите пациента</option>
+                    <option th:each="patient : ${patients}" 
+                            th:value="${patient.id}"
+                            th:text="${patient.surname} + ' ' + ${patient.name} + ' ' + ${patient.lastName}"
+                            th:selected="${referral.patient != null and referral.patient.id == patient.id}">
+                    </option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="toDoctorId">К врачу *</label>
+                <select id="toDoctorId" name="toDoctorId" required>
+                    <option value="">Выберите врача</option>
+                    <option th:each="doctor : ${doctors}" 
+                            th:value="${doctor.id}"
+                            th:text="${doctor.surname} + ' ' + ${doctor.name} + ' (' + ${doctor.specialization} + ')'"
+                            th:selected="${referral.toDoctor != null and referral.toDoctor.id == doctor.id}"
+                            th:disabled="${currentDoctor != null and currentDoctor.id == doctor.id}">
+                    </option>
+                </select>
+                <small th:if="${currentDoctor}">Нельзя выписать направление самому себе</small>
+            </div>
+
+            <div class="form-group">
+                <label for="reason">Причина направления *</label>
+                <textarea id="reason" name="reason" required th:text="${referral.reason}"></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary">
+                <span th:text="${referral.id != null} ? 'Сохранить изменения' : 'Создать направление'"></span>
+            </button>
+            <a th:href="@{/referrals/referrals_list}" class="btn btn-secondary">Отмена</a>
+        </form>
+    </div>
+</body>
+</html>
+

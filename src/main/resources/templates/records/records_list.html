@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Медицинские карты</title>
+    <link rel="stylesheet" th:href="@{/css/appoints.css}">
+</head>
+<body>
+    <div class="container">
+        <h2>Медицинские карты</h2>
+
+        <div style="margin-bottom: 20px;">
+            <a th:href="@{/records/create_record}" class="btn btn-primary">Создать карту</a>
+            <a th:href="@{/patients/}" class="btn btn-secondary">На главную</a>
+        </div>
+
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Пациент</th>
+                    <th>Диагноз</th>
+                    <th>Дата создания</th>
+                    <th>Дата обновления</th>
+                    <th>Действия</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="record : ${records}">
+                    <td th:text="${record.id}"></td>
+                    <td th:text="${record.patient.surname} + ' ' + ${record.patient.name} + ' ' + ${record.patient.lastName}"></td>
+                    <td th:text="${record.diagnosis != null ? record.diagnosis : 'Не указан'}"></td>
+                    <td th:text="${record.createdAt != null ? #temporals.format(record.createdAt, 'dd.MM.yyyy HH:mm') : '-'}"></td>
+                    <td th:text="${record.updatedAt != null ? #temporals.format(record.updatedAt, 'dd.MM.yyyy HH:mm') : '-'}"></td>
+                    <td>
+                        <a th:href="@{/records/edit_for_patient/{id}(id=${record.patient.id})}" class="btn btn-edit">Редактировать</a>
+                        <a th:href="@{/records/delete_record/{id}(id=${record.id})}" 
+                           class="btn btn-delete"
+                           onclick="return confirm('Удалить эту карту?')">Удалить</a>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    <div th:insert="~{fragments/about_author :: aboutAuthor}"></div>
+</body>
+</html>
+
