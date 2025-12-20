@@ -12,8 +12,5 @@ public interface PatientService {
     Patient findById(Long id);
     void deleteById(Long id);
 
-    /**
-     * Поиск и сортировка пациентов по ключевому слову (ФИО/email) и полю сортировки.
-     */
     List<Patient> searchPatients(String keyword, String sortField, String sortDir);
 }

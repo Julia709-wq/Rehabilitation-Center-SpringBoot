@@ -7,18 +7,13 @@ import java.time.LocalDate;
 @Entity
 @Table(name = "patients")
 public class Patient {
-    public enum Sex {
-        М, Ж
-    }
+    public enum Sex {М, Ж}
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id")
     private long id;
 
-    @Enumerated(EnumType.STRING)
-    @Column(name = "sex")
-    private Sex sex;
 
     @Column(name = "surname")
     private String surname;

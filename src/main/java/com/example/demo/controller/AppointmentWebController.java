@@ -53,19 +53,18 @@ public class AppointmentWebController {
             return "redirect:/schedules/schedules_list?error=schedule_not_found";
         }
 
-        // Получаем текущего пользователя
+        // текущий пользователь
         Authentication auth = SecurityContextHolder.getContext().getAuthentication();
         String email = auth.getName();
         User currentUser = userRepository.findByEmail(email)
                 .orElseThrow(() -> new IllegalArgumentException("Пользователь не найден"));
 
-        // Проверяем права доступа
         boolean isManager = auth.getAuthorities().stream()
                 .anyMatch(a -> a.getAuthority().equals("ROLE_MANAGER"));
         boolean isDoctor = auth.getAuthorities().stream()
                 .anyMatch(a -> a.getAuthority().equals("ROLE_DOCTOR"));
 
-        // Если не менеджер, проверяем, что это врач и он записывает к себе
+        // проверка, что врач записывает к себе
         if (!isManager) {
             if (!isDoctor) {
                 return "redirect:/schedules/schedules_list?error=access_denied";
@@ -79,7 +78,7 @@ public class AppointmentWebController {
         model.addAttribute("schedule", schedule);
         model.addAttribute("patients", patientService.getAllPatients());
         
-        // Получаем активные направления для выбора (если менеджер)
+        // существующие направления для выбора
         if (isManager) {
             model.addAttribute("referrals", referralRepository.findAll()
                     .stream()
@@ -87,7 +86,7 @@ public class AppointmentWebController {
                     .toList());
         }
 
-        // Получаем существующие записи для этого расписания
+        // существующие записи для этого расписания
         List<Appointment> existingAppointments = appointmentService.getAppointmentsBySchedule(scheduleId);
         model.addAttribute("existingAppointments", existingAppointments);
 
@@ -102,13 +101,12 @@ public class AppointmentWebController {
                                   @RequestParam(value = "comments", required = false) String comments,
                                   RedirectAttributes redirectAttributes) {
         try {
-            // Получаем текущего пользователя
+
             Authentication auth = SecurityContextHolder.getContext().getAuthentication();
             String email = auth.getName();
             User currentUser = userRepository.findByEmail(email)
                     .orElseThrow(() -> new IllegalArgumentException("Пользователь не найден"));
 
-            // Проверяем права доступа
             boolean isManager = auth.getAuthorities().stream()
                     .anyMatch(a -> a.getAuthority().equals("ROLE_MANAGER"));
             boolean isDoctor = auth.getAuthorities().stream()
@@ -120,7 +118,6 @@ public class AppointmentWebController {
                 return "redirect:/schedules/schedules_list";
             }
 
-            // Если не менеджер, проверяем, что это врач и он записывает к себе
             if (!isManager) {
                 if (!isDoctor) {
                     redirectAttributes.addFlashAttribute("error", "Недостаточно прав для записи");
@@ -128,7 +125,7 @@ public class AppointmentWebController {
                 }
                 Optional<Doctor> doctorOpt = doctorRepository.findByUser(currentUser);
                 if (doctorOpt.isEmpty() || doctorOpt.get().getId() != schedule.getDoctor().getId()) {
-                    // Врач пытается записать к другому врачу: предлагаем выписать направление
+
                     redirectAttributes.addFlashAttribute(
                             "error",
                             "Вы можете записывать пациентов только к себе. Для записи к другому врачу выпишите направление."
@@ -137,10 +134,8 @@ public class AppointmentWebController {
                 }
             }
 
-            // Парсим время
             LocalDateTime appointmentTime = LocalDateTime.parse(appointmentTimeStr);
 
-            // Создаем запись
             Appointment appointment = appointmentService.createAppointment(
                     scheduleId, patientId, referralId, appointmentTime, comments, currentUser.getId());
 
@@ -182,8 +177,7 @@ public class AppointmentWebController {
         try {
             Appointment appointment = appointmentRepository.findById(id)
                     .orElseThrow(() -> new IllegalArgumentException("Приема с таким ID нет: " + id));
-            
-            // Если есть направление, можно вернуть его статус в ACTIVE
+
             if (appointment.getReferral() != null && 
                 appointment.getReferral().getStatus() == Referral.ReferralStatus.USED) {
                 Referral referral = appointment.getReferral();

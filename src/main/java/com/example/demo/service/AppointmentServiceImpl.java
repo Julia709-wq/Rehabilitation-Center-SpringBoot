@@ -54,7 +54,8 @@ public class AppointmentServiceImpl implements AppointmentService{
     @Override
     public boolean isTimeSlotAvailable(Long scheduleId, LocalDateTime appointmentTime) {
         List<Appointment> existingAppointments = appointmentRepository
-                .findActiveByScheduleAndTime(scheduleId, appointmentTime, Appointment.AppointmentStatus.ACTIVE);
+                .findActiveByScheduleAndTime(scheduleId, appointmentTime,
+                        Appointment.AppointmentStatus.ACTIVE);
         return existingAppointments.isEmpty();
     }
 
@@ -76,12 +77,10 @@ public class AppointmentServiceImpl implements AppointmentService{
         User createdBy = userRepository.findById(createdByUserId)
                 .orElseThrow(() -> new IllegalArgumentException("Пользователь не найден"));
 
-        // Проверка доступности времени
         if (!isTimeSlotAvailable(scheduleId, appointmentTime)) {
             throw new IllegalArgumentException("Время уже занято");
         }
 
-        // Проверка, что время находится в пределах расписания
         LocalTime appointmentTimeAsLocalTime = appointmentTime.toLocalTime();
 
         if (appointmentTimeAsLocalTime.isBefore(schedule.getStartTime()) ||
@@ -98,12 +97,11 @@ public class AppointmentServiceImpl implements AppointmentService{
         appointment.setComment(comments);
         appointment.setCreatedBy(createdBy);
 
-        // Если есть направление, привязываем его
         if (referralId != null) {
             Referral referral = referralRepository.findById(referralId)
                     .orElseThrow(() -> new IllegalArgumentException("Направление не найдено"));
             
-            // Проверка, что направление активно и для правильного пациента
+
             if (referral.getStatus() != Referral.ReferralStatus.ACTIVE) {
                 throw new IllegalArgumentException("Направление не активно");
             }
@@ -115,7 +113,7 @@ public class AppointmentServiceImpl implements AppointmentService{
             }
             
             appointment.setReferral(referral);
-            // Помечаем направление как использованное
+
             referral.setStatus(Referral.ReferralStatus.USED);
             referralRepository.save(referral);
         }

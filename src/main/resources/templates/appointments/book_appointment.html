@@ -47,13 +47,27 @@
             </div>
 
             <div class="form-group">
-                <label for="appointmentTime">Время приема *</label>
-                <input type="datetime-local" id="appointmentTime" name="appointmentTime" 
-                       th:min="${schedule.startTime != null ? #temporals.format(schedule.startTime, 'yyyy-MM-dd''T''HH:mm') : ''}"
-                       th:max="${schedule.endTime != null ? #temporals.format(schedule.endTime, 'yyyy-MM-dd''T''HH:mm') : ''}"
-                       required>
-                <small>Выберите время в пределах рабочего времени врача</small>
+                <label for="appointmentTime">Дата и время приема *</label>
+                <input type="datetime-local" id="appointmentTime" name="appointmentTime" required>
+                <small>Выберите дату и время. Время должно быть в пределах рабочего времени врача: 
+                    <span th:text="${#temporals.format(schedule.startTime, 'HH:mm')}"></span> - 
+                    <span th:text="${#temporals.format(schedule.endTime, 'HH:mm')}"></span>
+                </small>
             </div>
+            <script>
+                // Устанавливаем минимальную дату как текущую дату и время
+                document.addEventListener('DOMContentLoaded', function() {
+                    var now = new Date();
+                    // Форматируем дату в формат YYYY-MM-DDTHH:mm для datetime-local
+                    var year = now.getFullYear();
+                    var month = String(now.getMonth() + 1).padStart(2, '0');
+                    var day = String(now.getDate()).padStart(2, '0');
+                    var hours = String(now.getHours()).padStart(2, '0');
+                    var minutes = String(now.getMinutes()).padStart(2, '0');
+                    var minDateTime = year + '-' + month + '-' + day + 'T' + hours + ':' + minutes;
+                    document.getElementById('appointmentTime').setAttribute('min', minDateTime);
+                });
+            </script>
 
             <div class="form-group">
                 <label for="comments">Комментарий</label>

@@ -47,10 +47,10 @@ public class ReferralWebController {
 
         List<Referral> referrals;
         if (isManager) {
-            // Менеджер видит все направления
+            // видит все направления
             referrals = referralRepository.findAll();
         } else {
-            // Врач видит только свои направления (как fromDoctor)
+            // видит только свои направления
             Optional<Doctor> doctorOpt = doctorRepository.findByUser(currentUser);
             if (doctorOpt.isPresent()) {
                 referrals = referralRepository.findAll().stream()
@@ -155,7 +155,6 @@ public class ReferralWebController {
         boolean isManager = auth.getAuthorities().stream()
                 .anyMatch(a -> a.getAuthority().equals("ROLE_MANAGER"));
 
-        // Проверяем права: только менеджер или врач, который создал направление
         if (!isManager) {
             Optional<Doctor> doctorOpt = doctorRepository.findByUser(currentUser);
             if (doctorOpt.isEmpty() || referral.getFromDoctor().getId() != doctorOpt.get().getId()) {
@@ -188,7 +187,6 @@ public class ReferralWebController {
             boolean isManager = auth.getAuthorities().stream()
                     .anyMatch(a -> a.getAuthority().equals("ROLE_MANAGER"));
 
-            // Проверяем права
             if (!isManager) {
                 Optional<Doctor> doctorOpt = doctorRepository.findByUser(currentUser);
                 if (doctorOpt.isEmpty() || existingReferral.getFromDoctor().getId() != doctorOpt.get().getId()) {
@@ -229,7 +227,6 @@ public class ReferralWebController {
             boolean isManager = auth.getAuthorities().stream()
                     .anyMatch(a -> a.getAuthority().equals("ROLE_MANAGER"));
 
-            // Проверяем права
             if (!isManager) {
                 Optional<Doctor> doctorOpt = doctorRepository.findByUser(currentUser);
                 if (doctorOpt.isEmpty() || referral.getFromDoctor().getId() != doctorOpt.get().getId()) {

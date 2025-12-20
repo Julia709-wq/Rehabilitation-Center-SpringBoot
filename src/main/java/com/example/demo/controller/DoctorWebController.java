@@ -82,7 +82,8 @@ public class DoctorWebController {
 
         // проверяем, что email не занят
         if (userService.emailExists(doctor.getEmail())) {
-            redirectAttributes.addFlashAttribute("error", "Пользователь с таким email уже существует");
+            redirectAttributes.addFlashAttribute("error",
+                    "Пользователь с таким email уже существует");
             return "redirect:/doctors/create_doctor";
         }
 
@@ -132,7 +133,6 @@ public class DoctorWebController {
             }
         }
 
-        // обновляем остальные поля врача
         existing.setName(doctor.getName());
         existing.setSurname(doctor.getSurname());
         existing.setLastName(doctor.getLastName());

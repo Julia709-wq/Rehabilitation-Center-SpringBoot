@@ -47,7 +47,7 @@ public class ScheduleWebController {
     public String showSchedulesList(Model model) {
         List<Schedule> schedules = scheduleService.getAllSchedulesWithDoctors();
 
-        // Сортируем расписание по дням недели и времени начала
+        // сортировка по дням недели
         schedules.sort(Comparator
                 .comparingInt((Schedule s) -> getDayOrder(s.getDay()))
                 .thenComparing(Schedule::getStartTime));
@@ -153,7 +153,6 @@ public class ScheduleWebController {
         return "schedules/book_appointment";
     }
 
-    // Методы для врача - управление своим расписанием
     @GetMapping("/my_schedule")
     public String showMySchedule(Model model) {
         Authentication auth = SecurityContextHolder.getContext().getAuthentication();
@@ -230,7 +229,7 @@ public class ScheduleWebController {
         Schedule schedule = scheduleRepository.findByIdWithDoctor(id)
                 .orElseThrow(() -> new IllegalArgumentException("Расписание не найдено"));
         
-        // Проверяем, что расписание принадлежит текущему врачу
+        // проверяем, что расписание принадлежит текущему врачу
         if (schedule.getDoctor().getId() != doctorOpt.get().getId()) {
             redirectAttributes.addFlashAttribute("error", "Вы можете редактировать только свое расписание");
             return "redirect:/schedules/my_schedule";
@@ -260,7 +259,7 @@ public class ScheduleWebController {
         Schedule existingSchedule = scheduleRepository.findById(id)
                 .orElseThrow(() -> new IllegalArgumentException("Расписание не найдено"));
         
-        // Проверяем, что расписание принадлежит текущему врачу
+        // проверяем, что расписание принадлежит текущему врачу
         if (existingSchedule.getDoctor().getId() != doctorOpt.get().getId()) {
             redirectAttributes.addFlashAttribute("error", "Вы можете редактировать только свое расписание");
             return "redirect:/schedules/my_schedule";
@@ -289,7 +288,7 @@ public class ScheduleWebController {
         Schedule schedule = scheduleRepository.findById(id)
                 .orElseThrow(() -> new IllegalArgumentException("Расписание не найдено"));
         
-        // Проверяем, что расписание принадлежит текущему врачу
+        // проверяем, что расписание принадлежит текущему врачу
         if (schedule.getDoctor().getId() != doctorOpt.get().getId()) {
             redirectAttributes.addFlashAttribute("error", "Вы можете удалять только свое расписание");
             return "redirect:/schedules/my_schedule";

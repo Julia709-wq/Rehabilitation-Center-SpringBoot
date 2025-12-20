@@ -9,8 +9,7 @@ public interface AppointmentService {
     Appointment save(Appointment appointment);
     Appointment findById(Long id);
     void deleteById(Long id);
-    
-    // Новые методы для работы с записями
+
     boolean isTimeSlotAvailable(Long scheduleId, LocalDateTime appointmentTime);
     List<Appointment> getAppointmentsBySchedule(Long scheduleId);
     Appointment createAppointment(Long scheduleId, Long patientId, Long referralId, 

@@ -71,7 +71,6 @@ public class MedicalRecordWebController {
                 return "redirect:/records/create_record";
             }
 
-            // Проверяем, нет ли уже карты у этого пациента
             Optional<MedicalRecord> existing = medicalRecordService.findByPatientId(patientId);
             if (existing.isPresent()) {
                 redirectAttributes.addFlashAttribute("error", "У этого пациента уже есть медицинская карта. Используйте редактирование.");
@@ -98,13 +97,11 @@ public class MedicalRecordWebController {
     public String editMedicalRecord(@PathVariable("id") long id, Model model, RedirectAttributes redirectAttributes) {
         MedicalRecord medicalRecord = medicalRecordRepository.findById(id)
                 .orElseThrow(() -> new IllegalArgumentException("Медицинская карта с таким ID не найдена: " + id));
-        
-        // Проверяем права доступа
+
         Authentication auth = SecurityContextHolder.getContext().getAuthentication();
         boolean isManager = auth.getAuthorities().stream()
                 .anyMatch(a -> a.getAuthority().equals("ROLE_MANAGER"));
-        
-        // Врач и менеджер могут редактировать
+
         model.addAttribute("record", medicalRecord);
         model.addAttribute("patient", medicalRecord.getPatient());
         return "records/record_form";

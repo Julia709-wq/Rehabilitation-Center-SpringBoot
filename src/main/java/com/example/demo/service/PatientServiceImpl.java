@@ -40,7 +40,6 @@ public class PatientServiceImpl implements PatientService{
 
     @Override
     public List<Patient> searchPatients(String keyword, String sortField, String sortDir) {
-        // поле по умолчанию
         String sortBy = (sortField == null || sortField.isBlank()) ? "surname" : sortField;
         Sort.Direction direction = "desc".equalsIgnoreCase(sortDir) ? Sort.Direction.DESC : Sort.Direction.ASC;
         Sort sort = Sort.by(direction, sortBy);
